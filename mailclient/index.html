@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailClient</title>
+<meta name="description" content="MailClient is a personal project: a mail program for Windows and Android that shows several mailboxes in one inbox.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>MailClient</h1>
+  <p class="lead">A mail program for Windows and Android that puts all my mailboxes in one inbox.</p>
+
+  <p class="note"><strong>This is a personal project.</strong> I made it for my own mail. There is nothing to
+  download, buy or sign up for. This page is only here because Google asks for a home page, a privacy policy and
+  terms from every app that signs in to Gmail, even one that is made for its own maker.</p>
+
+  <figure>
+    <picture>
+      <source srcset="inbox-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="inbox-light.png" width="1264" height="812" alt="The MailClient window: a list of messages from three mailboxes, each with its own coloured line, next to an open message.">
+    </picture>
+    <figcaption>Every mailbox is a coloured line, and every message is a stop on it. The mail in this picture is made up.</figcaption>
+  </figure>
+
+  <section>
+    <h2>What it does</h2>
+    <ul>
+      <li>Shows the mail of Gmail, Outlook.com and other mailboxes in one list, or one mailbox at a time.</li>
+      <li>Reads, writes, answers and forwards mail, with attachments.</li>
+      <li>Stars, archives, deletes and marks mail, and moves it in and out of spam.</li>
+      <li>Tells me when new mail comes in.</li>
+      <li>Opens KeePass password files in a second tab, on the device itself.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What it asks Google for, and why</h2>
+    <p>To work with a Gmail mailbox, the app asks for two things when I sign in:</p>
+    <ul>
+      <li><strong>Reading, writing, sending and deleting mail in Gmail</strong>
+        (<code>https://mail.google.com/</code>). The app uses Gmail's standard mail servers, IMAP and SMTP, and this is
+        the permission Google has for that.</li>
+      <li><strong>The email address of the account</strong>, to know which mailbox was signed in to and to show its name.</li>
+    </ul>
+    <p>The app talks straight to the mail server. There is no server of mine in between, and I don't collect anything.
+      The <a href="https://loch.au/mailclient/privacy.html">privacy policy</a> has the details.</p>
+  </section>
+
+  <section>
+    <h2>Who made it</h2>
+    <p>Thomas Loch. There is more about me, and a way to reach me, on <a href="https://loch.au/">loch.au</a>.</p>
+  </section>
+
+  <footer>
+    <nav aria-label="Pages">
+      <a href="https://loch.au/mailclient/privacy.html">Privacy policy</a>
+      <a href="https://loch.au/mailclient/terms.html">Terms of service</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
