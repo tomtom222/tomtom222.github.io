@@ -1,0 +1,310 @@
+/* What loch.au needs on top of me.css. Colours come from there, by name. */
+
+html {
+    scroll-padding-top: 84px;
+    scrollbar-gutter: stable;
+}
+
+html:has(.viewer[open]) {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--s5);
+}
+
+/* The bar stays on top, and its trace follows the section you are reading */
+.board-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+}
+
+.board-bar .wrap {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+}
+
+.board-bar nav {
+    margin-left: auto;
+}
+
+/* The circuit board this theme comes from */
+.hero {
+    color-scheme: dark;
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 61px);
+    min-height: calc(100svh - 61px);
+    padding: var(--s6) var(--s4);
+    background: var(--board);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.hero-board {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-card {
+    position: relative;
+    padding: 28px 32px;
+    border: 1px solid var(--board-line);
+    border-radius: var(--radius);
+    background: var(--board);
+    text-align: center;
+}
+
+.hero-card h1 {
+    font-size: var(--fs-big);
+    white-space: nowrap;
+}
+
+.hero-card img {
+    display: block;
+    margin: var(--s5) auto;
+}
+
+.hero-card p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 1.25rem;
+}
+
+.part {
+    padding-top: 72px;
+}
+
+.part h2 {
+    margin-bottom: var(--s4);
+    font-size: var(--fs-h1);
+}
+
+.entry p {
+    max-width: 68ch;
+    line-height: 1.6;
+}
+
+/* The story in two columns, under its first line */
+.prose {
+    columns: 26rem 2;
+    column-gap: var(--s6);
+    line-height: 1.6;
+}
+
+.prose p {
+    margin: 0 0 var(--s4);
+}
+
+.prose p:first-child {
+    column-span: all;
+    font-size: 1.1875rem;
+}
+
+.lead {
+    margin: var(--s5) 0 var(--s3);
+    color: var(--ink-2);
+}
+
+/* One list per part: the name on the left, the story and its photos on the right */
+.entries {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.entry {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    column-gap: var(--s5);
+    padding: var(--s5);
+    border-top: 1px solid var(--line);
+}
+
+.entry:first-child {
+    border-top: 0;
+}
+
+.entry h3 {
+    line-height: 1.6;
+}
+
+.entry p {
+    margin: 0;
+}
+
+.shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 45%), 1fr));
+    gap: var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entry p + .shots {
+    margin-top: var(--s5);
+}
+
+.shots a {
+    position: relative;
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.shots a:hover {
+    color: var(--accent-strong);
+}
+
+.shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+}
+
+.shots a:hover img {
+    outline: 3px solid var(--accent);
+}
+
+.shots .caption {
+    display: block;
+    margin-top: var(--s2);
+}
+
+.shots .video {
+    color-scheme: dark;
+    position: absolute;
+    top: var(--s2);
+    left: var(--s2);
+    padding: 2px 9px;
+    border-radius: var(--radius-s);
+    background: var(--board);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: start;
+    gap: var(--s5);
+}
+
+.contact .card {
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s5);
+}
+
+.contact p {
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: var(--s3);
+}
+
+footer.wrap {
+    margin-top: var(--s6);
+    padding-top: var(--s5);
+    padding-bottom: var(--s5);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+}
+
+/* The big photo or video */
+.viewer {
+    color-scheme: dark;
+    width: min(1100px, 100vw - 32px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid var(--board-line);
+    border-radius: var(--radius);
+    background: var(--board);
+    color: var(--ink);
+    box-shadow: var(--shadow-float);
+    overflow: hidden;
+}
+
+.viewer::backdrop {
+    background: rgb(11 15 19 / 0.8);
+}
+
+.viewer-stage {
+    height: min(76vh, 800px);
+}
+
+.viewer-stage > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+}
+
+.viewer-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s3) var(--s4);
+    border-top: 1px solid var(--board-line);
+}
+
+.viewer-caption {
+    flex: 1 1 16rem;
+    margin: 0;
+}
+
+.viewer-count {
+    margin-right: var(--s2);
+    color: var(--ink-2);
+}
+
+@media (max-width: 800px) {
+    .entry { grid-template-columns: 1fr; row-gap: var(--s2); }
+    .contact { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .wrap { padding: 0 var(--s4); }
+    .part { padding-top: 56px; }
+    .entry, .contact .card { padding: 20px var(--s4); }
+    .hero-card { padding: 24px; }
+    .hero-card h1 { font-size: 2.125rem; }
+
+    /* The name is right below the bar, so the links get the room */
+    .board-bar .brand { display: none; }
+    .board-bar nav { flex: 1; justify-content: space-between; margin: 0 -10px; }
+
+    .viewer-stage { height: 60vh; }
+    .viewer-caption { flex-basis: 70%; }
+    .viewer-foot .btn { flex: 1; }
+}
+
+@media (max-width: 360px) {
+    .board-bar nav a { padding: 0 6px; font-size: 0.9375rem; }
+    .board-bar nav { margin: 0 -6px; }
+}

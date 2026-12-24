@@ -1,0 +1,125 @@
+/* me 1.0: one look for all my web projects.
+   This is a copy. Change it in the me-theme repo, not here. What a project needs on top goes in its own file.
+
+   The board   A blue-black bar that frames every app. Gold lives here and nowhere else:
+               one trace runs along the bar and ends in a pad at the page you are on.
+   The paper   The work area. Blue is for what you can press, and a product may swap it.
+   Type        Fira Code for titles, numbers and machine text. The device's own font for reading.
+
+   Names are the ones Seinhuis and Werkplaats already use, so they take this file as it is.
+   Light and dark sit side by side in light-dark(). Anything with color-scheme: dark
+   (the board) gets the dark half by itself. Force a mode with <html data-theme="dark">. */
+
+@font-face { font-family: "Fira Code"; src: url("fonts/FiraCode-Retina.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Fira Code"; src: url("fonts/FiraCode-SemiBold.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+
+:root, :root[data-theme] {
+  color-scheme: light dark;
+
+  /* ground */
+  --bg:        light-dark(#f3f0e9, #13171b);
+  --surface:   light-dark(#fffdf9, #1b2127);
+  --surface-2: light-dark(#ebe7dd, #242b32);
+  --surface-3: light-dark(#e0dbcf, #2e363e);
+  --line:      light-dark(#d8d2c5, #313a43);
+
+  /* text: all three pass 4.5 to 1 on page and card */
+  --ink:   light-dark(#1d2329, #e9edf1);
+  --ink-2: light-dark(#4d565f, #a3aeb9);
+  --ink-3: light-dark(#666e76, #8a95a0);
+
+  /* what you can press. A product may change these four lines and nothing else */
+  --accent:        light-dark(#1d5fa6, #74b4f6);
+  --accent-strong: light-dark(#164b85, #9ac8f9);
+  --accent-ink:    light-dark(#ffffff, #0b1622);
+  --accent-soft:   light-dark(#dce8f5, #1d3147);
+
+  /* state */
+  --ok:            light-dark(#1c7440, #4cc27a);
+  --ok-soft:       light-dark(#dcefe2, #173424);
+  --warn:          light-dark(#8a5a08, #e0ab45);
+  --warn-soft:     light-dark(#f6e9cc, #3a2e14);
+  --danger:        light-dark(#c0342a, #ef5a4d);
+  --danger-strong: light-dark(#9f261d, #f47a6f);
+  --danger-ink:    light-dark(#ffffff, #1f0705);
+  --danger-soft:   light-dark(#f8dfdb, #40201d);
+
+  /* the board: the same in light and dark, one step deeper than the dark page */
+  --board:      #0b0f13;
+  --board-line: #2a323a;
+  --gold:       #efb93f;
+
+  /* type */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Fira Code", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --fs-small: 0.875rem;
+  --fs-body: 1rem;
+  --fs-h3: 1rem;
+  --fs-h2: 1.1875rem;
+  --fs-h1: 1.625rem;
+  --fs-big: 2.5rem;
+
+  /* space and corners */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px;
+  --radius: 12px;    /* cards */
+  --radius-m: 8px;   /* buttons and fields */
+  --radius-s: 6px;   /* labels, small parts */
+  --shadow: none;    /* a card has a line, not a shadow */
+  --shadow-float: 0 12px 40px rgb(10 14 18 / 0.28); /* only for what floats: menus, dialogs */
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--fs-body)/1.5 var(--font); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, h4, h5, h6 { margin: 0; font-family: var(--mono); font-weight: 600; font-variant-ligatures: none; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); letter-spacing: -0.04em; }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.03em; }
+h3, h4, h5, h6 { font-size: var(--fs-h3); letter-spacing: -0.02em; }
+code, pre, kbd, .num { font-family: var(--mono); font-size: 0.93em; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: var(--accent-strong); text-underline-offset: 0.15em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- the board ---------- */
+
+.board-bar { color-scheme: dark; position: relative; display: flex; align-items: center; gap: var(--s5); min-height: 60px; padding: 0 var(--s5); background: var(--board); color: var(--ink); border-bottom: 1px solid var(--board-line); }
+.board-bar :focus-visible { outline-color: var(--gold); }
+.board-bar .brand { font: 600 1.125rem/1 var(--mono); letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }
+.board-bar nav { display: flex; align-self: stretch; }
+.board-bar nav a { position: relative; display: flex; align-items: center; padding: 0 var(--s4); color: var(--ink-2); text-decoration: none; font-weight: 600; }
+.board-bar nav a:hover { color: var(--ink); }
+.board-bar nav a[aria-current] { color: var(--ink); }
+
+/* the trace: a line from the left edge, one 45 degree bend, a pad under the current page */
+.board-bar nav a[aria-current]::before { content: ""; position: absolute; right: calc(50% + 6px); bottom: 3px; width: 100vw; height: 2px; background: var(--gold); pointer-events: none; }
+.board-bar nav a[aria-current]::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: 3px; width: 18px; height: 14px; background: var(--gold); pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 13h2.500L9.200 6.800'/%3E%3Ccircle cx='12' cy='5' r='3.600' stroke-width='2.400'/%3E%3C/svg%3E") no-repeat center / 100%; }
+
+/* ---------- parts ---------- */
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--surface-2); border-color: var(--ink-3); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
+.btn.danger:hover { background: var(--danger-strong); border-color: var(--danger-strong); }
+
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.9375rem; }
+.input { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); color: var(--ink); font-weight: 400; font-size: var(--fs-body); }
+.input:hover { border-color: var(--ink-3); }
+
+.chip { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: var(--radius-s); font-size: 0.8125rem; font-weight: 600; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.chip.accent { background: var(--accent-soft); color: var(--accent-strong); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.danger { background: var(--danger-soft); color: var(--danger-strong); }
+
+@media (max-width: 640px) { .board-bar { gap: var(--s3); padding: 0 var(--s3); } .board-bar nav a { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
