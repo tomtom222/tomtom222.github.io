@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MailClient</title>
-<meta name="description" content="MailClient is a personal project: a mail program for Windows and Android that shows several mailboxes in one inbox.">
+<meta name="description" content="MailClient is a personal project: a mail program for Windows and Android that shows several mailboxes in one inbox, and several calendars as one.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <h1>MailClient</h1>
-  <p class="lead">A mail program for Windows and Android that puts all my mailboxes in one inbox.</p>
+  <p class="lead">A mail program for Windows and Android that puts all my mailboxes in one inbox, and my
+  calendars next to it.</p>
 
   <p class="note"><strong>This is a personal project.</strong> I made it for my own mail. There is nothing to
   download, buy or sign up for. This page is only here because Google asks for a home page, a privacy policy and
@@ -32,6 +33,7 @@
       <li>Reads, writes, answers and forwards mail, with attachments.</li>
       <li>Stars, archives, deletes and marks mail, and moves it in and out of spam.</li>
       <li>Tells me when new mail comes in.</li>
+      <li>Shows my calendars as one, adds and changes events, and puts them on the home screen of my phone.</li>
       <li>Opens KeePass password files in a second tab, on the device itself.</li>
     </ul>
   </section>
@@ -45,7 +47,13 @@
         the permission Google has for that.</li>
       <li><strong>The email address of the account</strong>, to know which mailbox was signed in to and to show its name.</li>
     </ul>
-    <p>The app talks straight to the mail server. There is no server of mine in between, and I don't collect anything.
+    <p>Showing the calendars of an account is a choice of its own. Only then the app asks, separately, for:</p>
+    <ul>
+      <li><strong>Seeing and changing Google calendars</strong>
+        (<code>https://www.googleapis.com/auth/calendar</code>), to list the calendars, show the events of the ones I
+        choose, and add, change and delete events.</li>
+    </ul>
+    <p>The app talks straight to the mail and calendar servers. There is no server of mine in between, and I don't collect anything.
       The <a href="https://loch.au/mailclient/privacy.html">privacy policy</a> has the details.</p>
   </section>
 

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy - MailClient</title>
-<meta name="description" content="What MailClient, a personal project, does with your mail and your Google account data.">
+<meta name="description" content="What MailClient, a personal project, does with your mail, your calendars and your Google account data.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <h1>Privacy policy</h1>
-  <p class="dated">MailClient. Last changed on 23 December 2026.</p>
+  <p class="dated">MailClient. Last changed on 24 December 2026.</p>
 
-  <p class="note"><strong>In short:</strong> your mail goes between your device and your mail provider, and nowhere
-  else. I have no server for this app, I can't see your mail, and nothing is collected, sold or shared. MailClient is a
+  <p class="note"><strong>In short:</strong> your mail and your calendars go between your device and your own providers,
+  and nowhere else. I have no server for this app, I can't see your mail or your events, and nothing is collected, sold or shared. MailClient is a
   personal project that I made for my own mail.</p>
 
   <section>
@@ -24,14 +24,23 @@
       <li>the mail in that Gmail account: reading, writing, sending, moving and deleting it;</li>
       <li>the email address of the account.</li>
     </ul>
-    <p>Mailboxes at Microsoft or another provider work the same way: the app reaches the mail and the address of the
-      mailbox you add, and nothing else in that account.</p>
+    <p>Calendars are separate. Only if you choose to show the calendars of an account, and approve that in the browser,
+      the app also gets access to:</p>
+    <ul>
+      <li>the list of calendars in that account, with their names and colours;</li>
+      <li>the events in the calendars you choose: reading, adding, changing and deleting them.</li>
+    </ul>
+    <p>If you don't approve it, the mail works all the same. Accounts at Microsoft work the same way, for mail and for
+      calendars. With another provider the app reaches the mail and the address of the mailbox you add. A calendar on
+      your own server, or behind a link, is only reached if you add it yourself.</p>
   </section>
 
   <section>
     <h2>What it uses that for</h2>
     <p>Only for what you see in the app: showing your mail, searching it, sending what you write, carrying out what you
-      do with a message, and telling you about new mail. It isn't used for advertising or profiles, or to train AI
+      do with a message, telling you about new mail, showing your calendars in the app and in its widgets on your phone,
+      and saving the events you add, change or delete. The app does not change events that other people take part in, so
+      that nobody gets mail because of it. It isn't used for advertising or profiles, or to train AI
       models.</p>
   </section>
 
@@ -41,18 +50,22 @@
     <ul>
       <li>a list of your messages, and copies of messages the app has fetched, so they open quickly. Whole messages
         fetched more than 60 days ago are cleared away;</li>
-      <li>your sign-in: a token from Google or Microsoft, or the password you typed for another provider. It is stored
+      <li>copies of the events in the calendars you chose, so they show without a connection;</li>
+      <li>your sign-in: a token from Google or Microsoft, or the password you typed for another provider. The
+        calendars have a token of their own. All of it is stored
         encrypted, by Windows for your Windows account or with a key in Android's keystore;</li>
       <li>your settings, such as groups and short names.</li>
     </ul>
-    <p>The copies of your mail are not encrypted separately. They are as safe as your device and its lock. On Android,
+    <p>The copies of your mail and events are not encrypted separately. They are as safe as your device and its lock. On Android,
       the app's data is left out of the phone's own backups.</p>
   </section>
 
   <section>
     <h2>Who else gets to see it</h2>
     <p>Nobody, through this app. It has no analytics, no advertising and no crash reports that are sent to me. The app
-      connects to Google, Microsoft or your other mail provider, to sign in and to handle your mail.</p>
+      connects to Google, Microsoft or your other mail provider, to sign in and to handle your mail and calendars,
+      and to a calendar server or link you added yourself. The widgets show your events to anyone who can see the home
+      screen of your phone.</p>
     <p>Pictures in a message that have to come from the internet stay hidden until you choose to show them. If you do,
       they are fetched from the sender's web server, and the sender can see that.</p>
   </section>
@@ -66,9 +79,11 @@
 
   <section>
     <h2>Removing your data</h2>
-    <p>Remove an account in the app, and its sign-in and the copies of its mail are deleted from the device. The mail
-      itself stays with your provider. To take away the app's access as well, go to
-      <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> for Google.</p>
+    <p>Remove an account in the app, and its sign-in, its calendars and the copies of its mail and events are deleted
+      from the device. <em>Remove the approval</em>, at the calendars of an account, does that for the calendars only. The
+      mail and events themselves stay with your provider. To take away the app's access as well, go to
+      <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> for Google, or to the page of your
+      Microsoft account with the apps you gave access.</p>
   </section>
 
   <section>
